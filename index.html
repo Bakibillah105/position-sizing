@@ -6,580 +6,505 @@
 <title>SwingSizer — Position Size Calculator</title>
 <style>
 :root {
-  --bg-body: #0A0C14;
-  --bg-card: #111420;
-  --bg-input: #0C0E18;
-  --bg-hover: #181C2C;
-  --border: #1C2138;
-  --border-focus: #4F8EF7;
-  --text: #CBD0DF;
-  --text-bright: #EEF0F6;
-  --text-muted: #4A5070;
-  --accent: #4F8EF7;
-  --accent-hover: #3A75E0;
-  --green: #34D399;
-  --green-dim: rgba(52,211,153,.12);
-  --red: #F87171;
-  --red-dim: rgba(248,113,113,.12);
-  --amber: #FBBF24;
-  --amber-dim: rgba(251,191,36,.12);
-  --radius: 8px;
-  --radius-sm: 5px;
+  --page-bg: #EDEDEF;
+  --card-bg: #1B1D2E;
+  --input-bg: #141628;
+  --input-border: #2A2D48;
+  --input-focus: #C8FF2E;
+  --hero-bg: #111118;
+  --text: #FFFFFF;
+  --text-sec: #9098B8;
+  --text-page: #2A2D3E;
+  --lime: #C8FF2E;
+  --lime-hover: #B5E828;
+  --lime-dim: rgba(200,255,46,.12);
+  --green: #4ADE80;
+  --green-dim: rgba(74,222,128,.15);
+  --red: #FF6B6B;
+  --red-dim: rgba(255,107,107,.15);
+  --amber: #FFD55A;
+  --amber-dim: rgba(255,213,90,.15);
+  --cyan: #38BDF8;
+  --purple: #A78BFA;
+  --pink: #F472B6;
+  --divider: #282B42;
+  --radius: 12px;
+  --radius-sm: 8px;
   --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: "Cascadia Code", "SF Mono", "Fira Code", Consolas, "Courier New", monospace;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg-body: #F3F4F9;
-    --bg-card: #FFFFFF;
-    --bg-input: #F7F8FC;
-    --bg-hover: #ECEEF5;
-    --border: #D2D6E4;
-    --border-focus: #3A6FDB;
-    --text: #3B3F54;
-    --text-bright: #1A1E32;
-    --text-muted: #8E93AD;
-    --accent: #3A6FDB;
-    --accent-hover: #2C5BBF;
-    --green: #059669;
-    --green-dim: rgba(5,150,105,.1);
-    --red: #DC2626;
-    --red-dim: rgba(220,38,38,.1);
-    --amber: #B45309;
-    --amber-dim: rgba(180,83,9,.1);
-  }
-}
-:root[data-theme="dark"] {
-  --bg-body: #0A0C14;
-  --bg-card: #111420;
-  --bg-input: #0C0E18;
-  --bg-hover: #181C2C;
-  --border: #1C2138;
-  --border-focus: #4F8EF7;
-  --text: #CBD0DF;
-  --text-bright: #EEF0F6;
-  --text-muted: #4A5070;
-  --accent: #4F8EF7;
-  --accent-hover: #3A75E0;
-  --green: #34D399;
-  --green-dim: rgba(52,211,153,.12);
-  --red: #F87171;
-  --red-dim: rgba(248,113,113,.12);
-  --amber: #FBBF24;
-  --amber-dim: rgba(251,191,36,.12);
-}
-:root[data-theme="light"] {
-  --bg-body: #F3F4F9;
-  --bg-card: #FFFFFF;
-  --bg-input: #F7F8FC;
-  --bg-hover: #ECEEF5;
-  --border: #D2D6E4;
-  --border-focus: #3A6FDB;
-  --text: #3B3F54;
-  --text-bright: #1A1E32;
-  --text-muted: #8E93AD;
-  --accent: #3A6FDB;
-  --accent-hover: #2C5BBF;
-  --green: #059669;
-  --green-dim: rgba(5,150,105,.1);
-  --red: #DC2626;
-  --red-dim: rgba(220,38,38,.1);
-  --amber: #B45309;
-  --amber-dim: rgba(180,83,9,.1);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: var(--font-ui);
-  background: var(--bg-body);
-  color: var(--text);
+  background: var(--page-bg);
+  color: var(--text-page);
   line-height: 1.5;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
-.app {
-  max-width: 760px;
+/* ── Hero ── */
+.hero {
+  background: var(--hero-bg);
+  text-align: center;
+  padding: 52px 20px 48px;
+}
+.hero h1 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #FFF;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+.hero h1 .accent { color: var(--lime); }
+.hero p {
+  font-size: 15px;
+  color: #8A8FA8;
+  max-width: 440px;
   margin: 0 auto;
-  padding: 32px 20px 64px;
+}
+.hero .arrow {
+  display: block;
+  margin: 20px auto 0;
+  color: var(--lime);
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
 }
 
-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 36px;
+/* ── Calculator Card ── */
+.calc-wrap {
+  max-width: 780px;
+  margin: -24px auto 0;
+  padding: 0 16px 60px;
+  position: relative;
+  z-index: 1;
 }
-.logo { display: flex; flex-direction: column; gap: 4px; }
-.logo h1 {
-  font-size: 22px;
+.calc-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px 28px 32px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.25);
+}
+
+/* ── Section titles ── */
+.sec-title {
+  font-size: 11px;
   font-weight: 700;
-  color: var(--text-bright);
-  letter-spacing: -0.5px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 18px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
-.logo h1 span {
+.sec-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--divider);
+}
+
+/* ── Form fields ── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.form-grid.three-col { grid-template-columns: 1fr 1fr 1fr; }
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-sec);
+  margin-bottom: 7px;
+}
+.field input, .field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  color: #FFF;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+}
+.field input:focus {
+  border-color: var(--lime);
+  box-shadow: 0 0 0 2px rgba(200,255,46,.15);
+}
+.field input::placeholder {
+  color: #4E5270;
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+/* ── Toggle buttons (like MetroTrade) ── */
+.toggle-group {
+  display: flex;
+  background: var(--input-bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--input-border);
+  overflow: hidden;
+  height: 44px;
+}
+.toggle-group button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--text-sec);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  padding: 0 12px;
+}
+.toggle-group button.active {
+  background: var(--lime);
+  color: #111118;
+  border-radius: 6px;
+  margin: 3px;
+}
+.toggle-group button:hover:not(.active) {
+  color: #CCC;
+}
+
+/* ── Risk settings row ── */
+.risk-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+  align-items: end;
+}
+
+/* ── Divider ── */
+.sec-divider {
+  height: 1px;
+  background: var(--divider);
+  margin: 24px 0;
+}
+
+/* ── Stock entries ── */
+.stock-entry {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--divider);
+}
+.stock-entry:last-child { border-bottom: none; }
+
+.stock-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: #111;
+  background: var(--lime);
+  margin-top: 20px;
+}
+
+/* ── Calculate button ── */
+.calc-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--lime);
+  color: #111118;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .1s;
+  margin-top: 8px;
+  letter-spacing: 0.3px;
+}
+.calc-btn:hover { background: var(--lime-hover); }
+.calc-btn:active { transform: scale(0.985); }
+
+/* ── Results ── */
+.results-section { animation: fadeIn .35s ease; margin-top: 24px; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.summary-card {
+  background: var(--input-bg);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  border-left: 3px solid var(--lime);
+}
+.summary-card .s-label {
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: var(--accent);
-  background: rgba(79,142,247,.12);
-  padding: 2px 7px;
-  border-radius: 3px;
+  color: var(--text-sec);
+  margin-bottom: 5px;
 }
-.logo p {
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.theme-btn {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  transition: border-color .15s, color .15s;
-  flex-shrink: 0;
-}
-.theme-btn:hover { border-color: var(--text-muted); color: var(--text); }
-
-.section {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 16px;
-}
-
-.section-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-
-.setup-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.field label {
-  display: block;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-.field input, .field select {
-  width: 100%;
-  height: 42px;
-  padding: 0 12px;
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text-bright);
+.summary-card .s-value {
   font-family: var(--font-mono);
-  font-size: 14px;
-  transition: border-color .15s;
-  outline: none;
-}
-.field input:focus, .field select:focus {
-  border-color: var(--border-focus);
-}
-.field input::placeholder { color: var(--text-muted); font-family: var(--font-ui); font-size: 13px; }
-
-.mode-row {
-  display: flex;
-  gap: 6px;
-  margin-top: 14px;
-  grid-column: 1 / -1;
-}
-.mode-btn {
-  flex: 1;
-  height: 36px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--text-muted);
-  font-family: var(--font-ui);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all .15s;
-}
-.mode-btn.active {
-  background: rgba(79,142,247,.1);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.mode-btn:hover:not(.active) { border-color: var(--text-muted); }
-
-.risk-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 14px;
-  grid-column: 1 / -1;
-}
-.risk-toggle label {
-  font-size: 12px;
-  color: var(--text-muted);
-  cursor: pointer;
-  user-select: none;
-}
-.toggle-switch {
-  position: relative;
-  width: 36px;
-  height: 20px;
-  flex-shrink: 0;
-}
-.toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
-.toggle-track {
-  position: absolute;
-  inset: 0;
-  background: var(--border);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background .2s;
-}
-.toggle-track::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 16px;
-  height: 16px;
-  background: var(--text-muted);
-  border-radius: 50%;
-  transition: transform .2s, background .2s;
-}
-.toggle-switch input:checked + .toggle-track {
-  background: rgba(79,142,247,.3);
-}
-.toggle-switch input:checked + .toggle-track::after {
-  transform: translateX(16px);
-  background: var(--accent);
-}
-
-.stocks-list { display: flex; flex-direction: column; gap: 8px; }
-
-.stock-row {
-  display: grid;
-  grid-template-columns: 28px 1fr 1fr;
-  gap: 10px;
-  align-items: end;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
-}
-.stock-row:last-child { border-bottom: none; padding-bottom: 0; }
-.stock-row:first-child { padding-top: 0; }
-
-.stock-num {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-muted);
-  height: 42px;
-  display: flex;
-  align-items: center;
-}
-
-.stock-row.has-risk {
-  grid-template-columns: 28px 1fr 1fr 1fr 1fr;
-}
-.stock-row.has-risk.has-weight {
-  grid-template-columns: 28px 1fr 1fr 1fr 1fr 80px;
-}
-.stock-row.has-weight:not(.has-risk) {
-  grid-template-columns: 28px 1fr 1fr 80px;
-}
-
-.results-section { animation: fadeIn .3s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.summary-card {
-  background: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 14px;
-}
-.summary-card .label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-.summary-card .value {
-  font-family: var(--font-mono);
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--text-bright);
+  font-size: 22px;
+  font-weight: 700;
+  color: #FFF;
   font-variant-numeric: tabular-nums;
 }
-.summary-card .sub {
+.summary-card .s-sub {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-sec);
   margin-top: 2px;
-  font-variant-numeric: tabular-nums;
 }
-.summary-card.green .value { color: var(--green); }
-.summary-card.amber .value { color: var(--amber); }
-.summary-card.red .value { color: var(--red); }
+.summary-card.green { border-left-color: var(--green); }
+.summary-card.green .s-value { color: var(--green); }
+.summary-card.red { border-left-color: var(--red); }
+.summary-card.red .s-value { color: var(--red); }
+.summary-card.amber { border-left-color: var(--amber); }
+.summary-card.amber .s-value { color: var(--amber); }
+.summary-card.cyan { border-left-color: var(--cyan); }
+.summary-card.cyan .s-value { color: var(--cyan); }
 
-.alloc-bar-wrap { margin-bottom: 20px; }
-.alloc-bar-label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
+/* ── Allocation bar ── */
+.alloc-bar-wrap { margin-bottom: 22px; }
+.alloc-bar-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-sec);
   margin-bottom: 8px;
 }
 .alloc-bar {
   display: flex;
-  height: 10px;
-  border-radius: 5px;
+  height: 12px;
+  border-radius: 6px;
   overflow: hidden;
-  background: var(--bg-input);
+  background: var(--input-bg);
   gap: 2px;
 }
-.alloc-bar div {
-  border-radius: 3px;
-  transition: flex .3s ease;
-  min-width: 0;
-}
-.alloc-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 10px;
-}
-.alloc-legend-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-.alloc-legend-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
+.alloc-bar div { border-radius: 4px; transition: flex .3s ease; min-width: 0; }
+.alloc-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+.alloc-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-sec); }
+.alloc-legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
 
-.results-table-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.results-table {
+/* ── Results table ── */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.r-table {
   width: 100%;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
-.results-table th {
+.r-table th {
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-sec);
   text-align: left;
-  padding: 0 10px 10px;
+  padding: 0 10px 12px;
   white-space: nowrap;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--divider);
 }
-.results-table th:first-child { padding-left: 0; }
-.results-table th.right, .results-table td.right { text-align: right; }
-.results-table td {
-  padding: 10px;
+.r-table th:first-child { padding-left: 0; }
+.r-table th.r, .r-table td.r { text-align: right; }
+.r-table td {
+  padding: 11px 10px;
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--text);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--divider);
   white-space: nowrap;
 }
-.results-table td:first-child { padding-left: 0; }
-.results-table tr:last-child td { border-bottom: none; }
-.results-table .ticker-cell {
-  font-weight: 600;
-  color: var(--text-bright);
+.r-table td:first-child { padding-left: 0; }
+.r-table tbody tr:last-child td { border-bottom: none; }
+.r-table .tk {
+  font-weight: 700;
+  color: #FFF;
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.ticker-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-.results-table .warn {
-  color: var(--amber);
-}
-.results-table .good { color: var(--green); }
-.results-table .bad { color: var(--red); }
-.results-table tfoot td {
-  font-weight: 600;
-  color: var(--text-bright);
-  border-top: 2px solid var(--border);
+.tk-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.r-table .warn { color: var(--amber); }
+.r-table .good { color: var(--green); }
+.r-table .bad { color: var(--red); }
+.r-table tfoot td {
+  font-weight: 700;
+  color: #FFF;
+  border-top: 2px solid var(--lime);
   border-bottom: none;
-  padding-top: 12px;
+  padding-top: 14px;
 }
 
-.actions-row {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-}
-.action-btn {
-  height: 34px;
-  padding: 0 14px;
+/* ── Action buttons ── */
+.actions-row { display: flex; gap: 8px; margin-top: 18px; }
+.act-btn {
+  height: 36px;
+  padding: 0 16px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  border: 1px solid var(--divider);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-sec);
   font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: all .15s;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
-.action-btn:hover { border-color: var(--text-muted); color: var(--text); }
-.action-btn.copied {
-  border-color: var(--green);
-  color: var(--green);
-}
+.act-btn:hover { border-color: var(--lime); color: var(--lime); }
+.act-btn.copied { border-color: var(--green); color: var(--green); }
 
+/* ── Empty state ── */
 .empty-state {
   text-align: center;
-  padding: 40px 20px;
-  color: var(--text-muted);
-  font-size: 13px;
+  padding: 36px 20px;
+  color: var(--text-sec);
+  font-size: 14px;
 }
-.empty-state .icon { font-size: 28px; margin-bottom: 8px; opacity: .5; }
 
+/* ── Footer ── */
 footer {
   text-align: center;
-  margin-top: 40px;
-  font-size: 11px;
-  color: var(--text-muted);
+  padding: 24px 16px;
+  font-size: 12px;
+  color: #888;
 }
 
-@media (max-width: 600px) {
-  .app { padding: 20px 14px 48px; }
-  .setup-grid { grid-template-columns: 1fr; }
-  .stock-row { grid-template-columns: 24px 1fr 1fr !important; }
-  .stock-row .risk-fields { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .hero { padding: 36px 16px 36px; }
+  .hero h1 { font-size: 26px; }
+  .calc-card { padding: 20px 16px 24px; }
+  .form-grid, .form-grid.three-col { grid-template-columns: 1fr; }
+  .risk-row { grid-template-columns: 1fr; }
+  .stock-entry { grid-template-columns: 28px 1fr 1fr; }
+  .stock-entry .field:nth-child(n+4) { grid-column: 1 / -1; }
   .summary-grid { grid-template-columns: 1fr 1fr; }
-  .summary-card .value { font-size: 17px; }
+  .summary-card .s-value { font-size: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .results-section { animation: none; }
   .alloc-bar div { transition: none; }
+  .hero .arrow { animation: none; }
 }
 </style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <div class="logo">
-      <h1>SwingSizer <span>v1.0</span></h1>
-      <p>Position size calculator for swing trading</p>
-    </div>
-    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
-      <svg id="themeIcon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-        <circle cx="8" cy="8" r="3.5"/>
-        <path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/>
-      </svg>
-    </button>
-  </header>
 
-  <div class="section">
-    <div class="section-label">Portfolio Setup</div>
-    <div class="setup-grid">
+<div class="hero">
+  <h1>Swing<span class="accent">Sizer</span></h1>
+  <p>Calculate how many shares to buy based on your capital, risk tolerance, and stop loss distance.</p>
+  <svg class="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+</div>
+
+<div class="calc-wrap">
+  <div class="calc-card">
+
+    <div class="sec-title">Portfolio Setup</div>
+    <div class="form-grid">
       <div class="field">
-        <label for="capital">Total Capital ($)</label>
-        <input type="number" id="capital" value="500" min="1" step="any" placeholder="500">
+        <label>Total Capital ($)</label>
+        <input type="number" id="capital" value="500" min="1" step="any" placeholder="e.g. 10000">
       </div>
       <div class="field">
-        <label for="numStocks">Number of Positions</label>
+        <label>Number of Positions</label>
         <input type="number" id="numStocks" value="3" min="1" max="15" step="1">
       </div>
-      <div class="mode-row">
-        <button class="mode-btn active" data-mode="equal">Equal Weight</button>
-        <button class="mode-btn" data-mode="custom">Custom Weight</button>
-      </div>
-      <div class="risk-toggle">
-        <div class="toggle-switch">
-          <input type="checkbox" id="riskToggle">
-          <label class="toggle-track" for="riskToggle"></label>
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Allocation Mode</label>
+        <div class="toggle-group" id="modeToggle">
+          <button class="active" data-mode="equal">Equal Weight</button>
+          <button data-mode="custom">Custom</button>
         </div>
-        <label for="riskToggle">Show stop loss &amp; target inputs</label>
+      </div>
+      <div class="field">
+        <label>Risk Type</label>
+        <div class="toggle-group" id="riskTypeToggle">
+          <button class="active" data-rtype="percent">Percent</button>
+          <button data-rtype="dollar">Dollar</button>
+        </div>
       </div>
     </div>
+
+    <div class="risk-row">
+      <div class="field">
+        <label id="riskLabel">Risk Per Trade (%)</label>
+        <input type="number" id="riskValue" value="2" min="0" step="any" placeholder="e.g. 2">
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <div style="height:44px;display:flex;align-items:center;font-size:13px;color:var(--text-sec)" id="riskHint">
+          You're risking <strong style="color:var(--lime);margin:0 4px">$10.00</strong> per trade
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-divider"></div>
+
+    <div class="sec-title">Your Positions</div>
+    <div id="stocksList"></div>
+
+    <button class="calc-btn" id="calcBtn">Calculate Position Sizes</button>
+
+    <div id="resultsSection"></div>
   </div>
-
-  <div class="section">
-    <div class="section-label">Your Positions</div>
-    <div class="stocks-list" id="stocksList"></div>
-  </div>
-
-  <div id="resultsSection"></div>
-
-  <footer>SwingSizer &mdash; built for personal use. Data stays in your browser.</footer>
 </div>
+
+<footer>SwingSizer &mdash; your data stays in your browser. Nothing is sent to any server.</footer>
 
 <script>
 const COLORS = [
-  '#4F8EF7','#34D399','#FBBF24','#F87171','#A78BFA',
-  '#F472B6','#2DD4BF','#FB923C','#818CF8','#22D3EE',
-  '#C084FC','#4ADE80','#FCD34D','#FB7185','#67E8F9'
+  '#C8FF2E','#38BDF8','#F472B6','#A78BFA','#4ADE80',
+  '#FB923C','#FF6B6B','#2DD4BF','#FFD55A','#818CF8',
+  '#67E8F9','#FBBF24','#C084FC','#FB7185','#34D399'
 ];
 
-const fmt = (n) => {
-  if (n == null || isNaN(n)) return '—';
-  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-};
+const fmt = n => (n == null || isNaN(n)) ? '—' : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 let state = {
   capital: parseFloat(localStorage.getItem('ss_capital')) || 500,
   numPositions: parseInt(localStorage.getItem('ss_positions')) || 3,
   mode: localStorage.getItem('ss_mode') || 'equal',
-  showRisk: false,
+  riskType: 'percent',
+  riskValue: 2,
   stocks: []
 };
 
 function initStocks() {
-  const n = state.numPositions;
-  while (state.stocks.length < n) {
+  while (state.stocks.length < state.numPositions)
     state.stocks.push({ ticker: '', price: '', stopLoss: '', target: '', weight: '' });
-  }
-  state.stocks.length = n;
+  state.stocks.length = state.numPositions;
 }
 
 function savePrefs() {
@@ -588,50 +513,36 @@ function savePrefs() {
   localStorage.setItem('ss_mode', state.mode);
 }
 
-function getTheme() {
-  const stored = localStorage.getItem('ss_theme');
-  if (stored) return stored;
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+function getRiskAmount() {
+  const v = parseFloat(state.riskValue) || 0;
+  return state.riskType === 'percent' ? state.capital * (v / 100) : v;
 }
 
-function applyTheme(t) {
-  document.documentElement.setAttribute('data-theme', t);
-  localStorage.setItem('ss_theme', t);
-  const icon = document.getElementById('themeIcon');
-  if (t === 'light') {
-    icon.innerHTML = '<path d="M13.36 8.77a5.5 5.5 0 0 1-6.13-6.13A5.502 5.502 0 0 0 8 14a5.502 5.502 0 0 0 5.36-6.77Z" fill="none"/><path d="M13.36 7.23A5.5 5.5 0 0 1 7.23 1.14 5.502 5.502 0 1 0 13.36 7.23Z"/>';
-  } else {
-    icon.innerHTML = '<circle cx="8" cy="8" r="3.5"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/>';
-  }
+function updateRiskHint() {
+  const amt = getRiskAmount();
+  const el = document.getElementById('riskHint');
+  if (el) el.innerHTML = 'You\'re risking <strong style="color:var(--lime);margin:0 4px">$' + fmt(amt) + '</strong> per trade';
+  const label = document.getElementById('riskLabel');
+  if (label) label.textContent = state.riskType === 'percent' ? 'Risk Per Trade (%)' : 'Risk Per Trade ($)';
 }
 
 function renderStocks() {
   const list = document.getElementById('stocksList');
-  const showRisk = state.showRisk;
   const showWeight = state.mode === 'custom';
-  const equalWeight = (100 / state.numPositions);
-
+  const eqW = (100 / state.numPositions);
   let html = '';
   for (let i = 0; i < state.numPositions; i++) {
     const s = state.stocks[i];
-    let cls = 'stock-row';
-    if (showRisk) cls += ' has-risk';
-    if (showWeight) cls += ' has-weight';
-
-    html += '<div class="' + cls + '">';
-    html += '<div class="stock-num">' + (i + 1) + '</div>';
+    html += '<div class="stock-entry">';
+    html += '<div class="stock-badge">' + (i + 1) + '</div>';
     html += '<div class="field"><label>Ticker</label><input type="text" data-i="' + i + '" data-f="ticker" value="' + (s.ticker || '') + '" placeholder="e.g. AAPL" maxlength="10" style="text-transform:uppercase"></div>';
-    html += '<div class="field"><label>Share Price ($)</label><input type="number" data-i="' + i + '" data-f="price" value="' + (s.price || '') + '" placeholder="0.00" min="0" step="any"></div>';
-
-    if (showRisk) {
-      html += '<div class="field"><label>Stop Loss ($)</label><input type="number" data-i="' + i + '" data-f="stopLoss" value="' + (s.stopLoss || '') + '" placeholder="—" min="0" step="any"></div>';
-      html += '<div class="field"><label>Target ($)</label><input type="number" data-i="' + i + '" data-f="target" value="' + (s.target || '') + '" placeholder="—" min="0" step="any"></div>';
-    }
-
+    html += '<div class="field"><label>Price ($)</label><input type="number" data-i="' + i + '" data-f="price" value="' + (s.price || '') + '" placeholder="0.00" min="0" step="any"></div>';
+    html += '<div class="field"><label>Stop Loss ($)</label><input type="number" data-i="' + i + '" data-f="stopLoss" value="' + (s.stopLoss || '') + '" placeholder="optional" min="0" step="any"></div>';
     if (showWeight) {
-      html += '<div class="field"><label>Wt %</label><input type="number" data-i="' + i + '" data-f="weight" value="' + (s.weight || '') + '" placeholder="' + equalWeight.toFixed(1) + '" min="0" max="100" step="any"></div>';
+      html += '<div class="field"><label>Weight %</label><input type="number" data-i="' + i + '" data-f="weight" value="' + (s.weight || '') + '" placeholder="' + eqW.toFixed(1) + '" min="0" max="100" step="any"></div>';
+    } else {
+      html += '<div class="field"><label>Target ($)</label><input type="number" data-i="' + i + '" data-f="target" value="' + (s.target || '') + '" placeholder="optional" min="0" step="any"></div>';
     }
-
     html += '</div>';
   }
   list.innerHTML = html;
@@ -640,50 +551,46 @@ function renderStocks() {
 function calculate() {
   const capital = state.capital;
   if (!capital || capital <= 0) { renderResults(null); return; }
-
   const hasPrices = state.stocks.some(s => parseFloat(s.price) > 0);
   if (!hasPrices) { renderResults(null); return; }
 
+  const riskAmt = getRiskAmount();
   const equalAlloc = capital / state.numPositions;
-  const totalCustomWeight = state.stocks.reduce((sum, s) => sum + (parseFloat(s.weight) || (100 / state.numPositions)), 0);
 
   const results = state.stocks.map((s, i) => {
     const price = parseFloat(s.price) || 0;
     const stopLoss = parseFloat(s.stopLoss) || 0;
     const target = parseFloat(s.target) || 0;
 
-    let allocation;
-    if (state.mode === 'custom') {
-      const w = parseFloat(s.weight) || (100 / state.numPositions);
-      allocation = capital * (w / 100);
-    } else {
-      allocation = equalAlloc;
+    let allocation = state.mode === 'custom'
+      ? capital * ((parseFloat(s.weight) || (100 / state.numPositions)) / 100)
+      : equalAlloc;
+
+    const allocShares = price > 0 ? Math.floor(allocation / price) : 0;
+
+    let riskShares = null;
+    let riskPerShare = 0;
+    if (stopLoss > 0 && price > 0 && stopLoss < price) {
+      riskPerShare = price - stopLoss;
+      riskShares = riskAmt > 0 ? Math.floor(riskAmt / riskPerShare) : 0;
     }
 
-    const shares = price > 0 ? Math.floor(allocation / price) : 0;
+    const shares = riskShares !== null ? Math.min(allocShares, riskShares) : allocShares;
     const cost = shares * price;
     const unused = allocation - cost;
-
-    let risk = null;
-    if (stopLoss > 0 && price > 0 && stopLoss < price) {
-      const rps = price - stopLoss;
-      risk = {
-        perShare: rps,
-        total: rps * shares,
-        pctOfCapital: (rps * shares / capital) * 100,
-        pctOfPosition: (rps / price) * 100
-      };
-    }
+    const totalRisk = riskPerShare > 0 ? riskPerShare * shares : 0;
 
     let rr = null;
-    if (target > 0 && stopLoss > 0 && target > price && stopLoss < price) {
+    if (target > price && stopLoss > 0 && stopLoss < price) {
       rr = (target - price) / (price - stopLoss);
     }
 
+    const sizedBy = riskShares !== null ? (riskShares < allocShares ? 'risk' : 'alloc') : 'alloc';
+
     return {
       ticker: (s.ticker || 'Stock ' + (i + 1)).toUpperCase(),
-      price, allocation, shares, cost, unused,
-      risk, rr, target, stopLoss,
+      price, allocation, allocShares, riskShares, shares, cost, unused,
+      riskPerShare, totalRisk, rr, target, stopLoss, sizedBy,
       color: COLORS[i % COLORS.length],
       canBuy: price > 0 && shares > 0
     };
@@ -695,208 +602,173 @@ function calculate() {
 function renderResults(results) {
   const section = document.getElementById('resultsSection');
   if (!results) {
-    section.innerHTML = '<div class="section"><div class="empty-state"><div class="icon">&#x2194;</div>Enter share prices above to see your position sizes.</div></div>';
+    section.innerHTML = '<div class="sec-divider"></div><div class="empty-state">Enter share prices and click <strong>Calculate</strong> to see results.</div>';
     return;
   }
 
   const capital = state.capital;
   const totalInvested = results.reduce((s, r) => s + r.cost, 0);
   const totalRemaining = capital - totalInvested;
-  const investedPct = (totalInvested / capital * 100);
+  const investedPct = totalInvested / capital * 100;
   const filled = results.filter(r => r.shares > 0).length;
-  const totalRisk = results.reduce((s, r) => s + (r.risk ? r.risk.total : 0), 0);
-  const hasRisk = results.some(r => r.risk);
-  const hasRR = results.some(r => r.rr);
-  const showRiskCols = state.showRisk;
+  const totalRisk = results.reduce((s, r) => s + r.totalRisk, 0);
+  const hasRisk = results.some(r => r.totalRisk > 0);
+  const hasRR = results.some(r => r.rr != null);
 
-  let html = '<div class="section results-section">';
-  html += '<div class="section-label">Results</div>';
+  let h = '<div class="sec-divider"></div><div class="results-section">';
+  h += '<div class="sec-title">Results</div>';
 
-  html += '<div class="summary-grid">';
-  html += '<div class="summary-card"><div class="label">Invested</div><div class="value">$' + fmt(totalInvested) + '</div><div class="sub">' + investedPct.toFixed(1) + '% of capital</div></div>';
-  html += '<div class="summary-card green"><div class="label">Cash Remaining</div><div class="value">$' + fmt(totalRemaining) + '</div><div class="sub">' + (100 - investedPct).toFixed(1) + '% available</div></div>';
-  html += '<div class="summary-card"><div class="label">Positions Filled</div><div class="value">' + filled + ' / ' + results.length + '</div><div class="sub">' + (filled < results.length ? (results.length - filled) + ' underfunded' : 'All filled') + '</div></div>';
+  h += '<div class="summary-grid">';
+  h += '<div class="summary-card"><div class="s-label">Invested</div><div class="s-value">$' + fmt(totalInvested) + '</div><div class="s-sub">' + investedPct.toFixed(1) + '% of capital</div></div>';
+  h += '<div class="summary-card green"><div class="s-label">Cash Remaining</div><div class="s-value">$' + fmt(totalRemaining) + '</div><div class="s-sub">' + (100 - investedPct).toFixed(1) + '% available</div></div>';
+  h += '<div class="summary-card cyan"><div class="s-label">Positions Filled</div><div class="s-value">' + filled + ' / ' + results.length + '</div><div class="s-sub">' + (filled < results.length ? (results.length - filled) + ' underfunded' : 'All filled') + '</div></div>';
   if (hasRisk) {
-    const riskPct = (totalRisk / capital * 100);
-    const riskClass = riskPct > 5 ? 'red' : riskPct > 2 ? 'amber' : 'green';
-    html += '<div class="summary-card ' + riskClass + '"><div class="label">Portfolio Risk</div><div class="value">$' + fmt(totalRisk) + '</div><div class="sub">' + riskPct.toFixed(1) + '% of capital</div></div>';
+    const riskPct = totalRisk / capital * 100;
+    const cls = riskPct > 6 ? 'red' : riskPct > 3 ? 'amber' : 'green';
+    h += '<div class="summary-card ' + cls + '"><div class="s-label">Total Risk</div><div class="s-value">$' + fmt(totalRisk) + '</div><div class="s-sub">' + riskPct.toFixed(1) + '% of capital</div></div>';
   }
-  html += '</div>';
+  h += '</div>';
 
-  html += '<div class="alloc-bar-wrap"><div class="alloc-bar-label">Capital Allocation</div><div class="alloc-bar">';
+  h += '<div class="alloc-bar-wrap"><div class="alloc-bar-title">Capital Allocation</div><div class="alloc-bar">';
   results.forEach(r => {
     const pct = r.cost / capital * 100;
-    if (pct > 0) html += '<div style="flex:' + pct.toFixed(2) + ';background:' + r.color + '" title="' + r.ticker + ': ' + pct.toFixed(1) + '%"></div>';
+    if (pct > 0) h += '<div style="flex:' + pct.toFixed(2) + ';background:' + r.color + '" title="' + r.ticker + ': ' + pct.toFixed(1) + '%"></div>';
   });
   const remPct = totalRemaining / capital * 100;
-  if (remPct > 0) html += '<div style="flex:' + remPct.toFixed(2) + ';background:var(--bg-hover)" title="Remaining: ' + remPct.toFixed(1) + '%"></div>';
-  html += '</div>';
-  html += '<div class="alloc-legend">';
-  results.forEach(r => {
-    if (r.cost > 0) html += '<div class="alloc-legend-item"><span class="alloc-legend-dot" style="background:' + r.color + '"></span>' + r.ticker + ' ' + (r.cost / capital * 100).toFixed(1) + '%</div>';
-  });
-  if (remPct > 0.5) html += '<div class="alloc-legend-item"><span class="alloc-legend-dot" style="background:var(--text-muted);opacity:.3"></span>Cash ' + remPct.toFixed(1) + '%</div>';
-  html += '</div></div>';
+  if (remPct > 0) h += '<div style="flex:' + remPct.toFixed(2) + ';background:#252840" title="Remaining"></div>';
+  h += '</div><div class="alloc-legend">';
+  results.forEach(r => { if (r.cost > 0) h += '<div class="alloc-legend-item"><span class="alloc-legend-dot" style="background:' + r.color + '"></span>' + r.ticker + ' ' + (r.cost / capital * 100).toFixed(1) + '%</div>'; });
+  if (remPct > 0.5) h += '<div class="alloc-legend-item"><span class="alloc-legend-dot" style="background:#555"></span>Cash ' + remPct.toFixed(1) + '%</div>';
+  h += '</div></div>';
 
-  html += '<div class="results-table-wrap"><table class="results-table"><thead><tr>';
-  html += '<th>Ticker</th><th class="right">Price</th><th class="right">Alloc</th><th class="right">Shares</th><th class="right">Cost</th><th class="right">Unused</th>';
-  if (showRiskCols) {
-    html += '<th class="right">Risk/Sh</th><th class="right">Total Risk</th>';
-    if (hasRR) html += '<th class="right">R:R</th>';
-  }
-  html += '</tr></thead><tbody>';
+  h += '<div class="table-wrap"><table class="r-table"><thead><tr>';
+  h += '<th>Ticker</th><th class="r">Price</th><th class="r">Shares</th><th class="r">Cost</th><th class="r">Unused</th>';
+  if (hasRisk) h += '<th class="r">Risk $</th>';
+  if (hasRR) h += '<th class="r">R:R</th>';
+  h += '<th class="r">Sized By</th>';
+  h += '</tr></thead><tbody>';
 
   results.forEach(r => {
-    const warnClass = !r.canBuy && r.price > 0 ? ' warn' : '';
-    html += '<tr>';
-    html += '<td><div class="ticker-cell"><span class="ticker-dot" style="background:' + r.color + '"></span>' + r.ticker + '</div></td>';
-    html += '<td class="right">$' + fmt(r.price) + '</td>';
-    html += '<td class="right">$' + fmt(r.allocation) + '</td>';
-    html += '<td class="right' + warnClass + '">' + r.shares + (warnClass ? ' !' : '') + '</td>';
-    html += '<td class="right">$' + fmt(r.cost) + '</td>';
-    html += '<td class="right">$' + fmt(r.unused) + '</td>';
-    if (showRiskCols) {
-      if (r.risk) {
-        html += '<td class="right">$' + fmt(r.risk.perShare) + '</td>';
-        html += '<td class="right bad">$' + fmt(r.risk.total) + '</td>';
+    const w = !r.canBuy && r.price > 0 ? ' warn' : '';
+    h += '<tr>';
+    h += '<td><div class="tk"><span class="tk-dot" style="background:' + r.color + '"></span>' + r.ticker + '</div></td>';
+    h += '<td class="r">$' + fmt(r.price) + '</td>';
+    h += '<td class="r' + w + '">' + r.shares + (w ? ' !' : '') + '</td>';
+    h += '<td class="r">$' + fmt(r.cost) + '</td>';
+    h += '<td class="r">$' + fmt(r.unused) + '</td>';
+    if (hasRisk) h += '<td class="r' + (r.totalRisk > 0 ? ' bad' : '') + '">' + (r.totalRisk > 0 ? '$' + fmt(r.totalRisk) : '—') + '</td>';
+    if (hasRR) {
+      if (r.rr != null) {
+        const rc = r.rr >= 2 ? ' good' : r.rr >= 1 ? '' : ' bad';
+        h += '<td class="r' + rc + '">' + r.rr.toFixed(1) + ':1</td>';
       } else {
-        html += '<td class="right" style="color:var(--text-muted)">—</td><td class="right" style="color:var(--text-muted)">—</td>';
-      }
-      if (hasRR) {
-        if (r.rr != null) {
-          const rrClass = r.rr >= 2 ? 'good' : r.rr >= 1 ? '' : 'bad';
-          html += '<td class="right ' + rrClass + '">' + r.rr.toFixed(1) + ':1</td>';
-        } else {
-          html += '<td class="right" style="color:var(--text-muted)">—</td>';
-        }
+        h += '<td class="r" style="color:var(--text-sec)">—</td>';
       }
     }
-    html += '</tr>';
+    h += '<td class="r" style="font-family:var(--font-ui);font-size:11px;font-weight:600;color:' + (r.sizedBy === 'risk' ? 'var(--amber)' : 'var(--text-sec)') + '">' + (r.sizedBy === 'risk' ? 'RISK' : 'ALLOC') + '</td>';
+    h += '</tr>';
   });
 
-  html += '</tbody><tfoot><tr>';
-  html += '<td>Total</td><td></td><td class="right">$' + fmt(capital) + '</td><td class="right">' + results.reduce((s, r) => s + r.shares, 0) + '</td>';
-  html += '<td class="right">$' + fmt(totalInvested) + '</td><td class="right good">$' + fmt(totalRemaining) + '</td>';
-  if (showRiskCols) {
-    html += '<td></td><td class="right bad">' + (hasRisk ? '$' + fmt(totalRisk) : '') + '</td>';
-    if (hasRR) html += '<td></td>';
-  }
-  html += '</tr></tfoot></table></div>';
+  h += '</tbody><tfoot><tr>';
+  h += '<td>Total</td><td></td><td class="r">' + results.reduce((s, r) => s + r.shares, 0) + '</td>';
+  h += '<td class="r">$' + fmt(totalInvested) + '</td><td class="r good">$' + fmt(totalRemaining) + '</td>';
+  if (hasRisk) h += '<td class="r bad">$' + fmt(totalRisk) + '</td>';
+  if (hasRR) h += '<td></td>';
+  h += '<td></td></tr></tfoot></table></div>';
 
-  html += '<div class="actions-row">';
-  html += '<button class="action-btn" id="copyBtn" title="Copy results as text"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5"/><path d="M9.5 4.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v5A1.5 1.5 0 0 0 3 9.5h1.5"/></svg> Copy</button>';
-  html += '<button class="action-btn" id="resetBtn" title="Clear all entries"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 3.5h11M5.5 6v4M8.5 6v4M2.5 3.5l.5 8a1.5 1.5 0 0 0 1.5 1.5h5a1.5 1.5 0 0 0 1.5-1.5l.5-8M4.5 3.5V2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.5"/></svg> Reset</button>';
-  html += '</div>';
+  h += '<div class="actions-row">';
+  h += '<button class="act-btn" id="copyBtn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5"/><path d="M9.5 4.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v5A1.5 1.5 0 0 0 3 9.5h1.5"/></svg> Copy Results</button>';
+  h += '<button class="act-btn" id="resetBtn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 3.5h11M5.5 6v4M8.5 6v4M2.5 3.5l.5 8a1.5 1.5 0 0 0 1.5 1.5h5a1.5 1.5 0 0 0 1.5-1.5l.5-8M4.5 3.5V2a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.5"/></svg> Reset</button>';
+  h += '</div></div>';
 
-  html += '</div>';
-  section.innerHTML = html;
-
+  section.innerHTML = h;
   document.getElementById('copyBtn').addEventListener('click', copyResults);
   document.getElementById('resetBtn').addEventListener('click', resetAll);
 }
 
 function copyResults() {
   const capital = state.capital;
-  const results = state.stocks.map((s, i) => {
+  const riskAmt = getRiskAmount();
+  const lines = state.stocks.map((s, i) => {
     const price = parseFloat(s.price) || 0;
+    const sl = parseFloat(s.stopLoss) || 0;
     const alloc = state.mode === 'custom' ? capital * ((parseFloat(s.weight) || (100 / state.numPositions)) / 100) : capital / state.numPositions;
-    const shares = price > 0 ? Math.floor(alloc / price) : 0;
+    const allocSh = price > 0 ? Math.floor(alloc / price) : 0;
+    let riskSh = allocSh;
+    if (sl > 0 && sl < price) riskSh = riskAmt > 0 ? Math.floor(riskAmt / (price - sl)) : 0;
+    const shares = sl > 0 ? Math.min(allocSh, riskSh) : allocSh;
     return { ticker: (s.ticker || 'Stock ' + (i + 1)).toUpperCase(), price, shares, cost: shares * price, unused: alloc - shares * price };
   });
-
-  const totalInv = results.reduce((s, r) => s + r.cost, 0);
-  let text = 'SwingSizer Results\n';
-  text += 'Capital: $' + fmt(capital) + ' | Positions: ' + state.numPositions + ' | ' + (state.mode === 'equal' ? 'Equal Weight' : 'Custom Weight') + '\n\n';
-  text += 'Ticker     Price      Shares   Cost       Unused\n';
-  text += '─'.repeat(55) + '\n';
-  results.forEach(r => {
-    text += r.ticker.padEnd(11) + ('$' + fmt(r.price)).padEnd(11) + String(r.shares).padEnd(9) + ('$' + fmt(r.cost)).padEnd(11) + '$' + fmt(r.unused) + '\n';
-  });
-  text += '─'.repeat(55) + '\n';
-  text += 'Invested: $' + fmt(totalInv) + ' | Remaining: $' + fmt(capital - totalInv) + '\n';
-
-  navigator.clipboard.writeText(text).then(() => {
+  const totalInv = lines.reduce((s, r) => s + r.cost, 0);
+  let t = 'SwingSizer Results\nCapital: $' + fmt(capital) + ' | Risk: ' + (state.riskType === 'percent' ? state.riskValue + '%' : '$' + fmt(parseFloat(state.riskValue))) + '\n\n';
+  t += 'Ticker     Price      Shares   Cost       Unused\n' + String.fromCharCode(9472).repeat(55) + '\n';
+  lines.forEach(r => { t += r.ticker.padEnd(11) + ('$' + fmt(r.price)).padEnd(11) + String(r.shares).padEnd(9) + ('$' + fmt(r.cost)).padEnd(11) + '$' + fmt(r.unused) + '\n'; });
+  t += String.fromCharCode(9472).repeat(55) + '\nInvested: $' + fmt(totalInv) + ' | Remaining: $' + fmt(capital - totalInv) + '\n';
+  navigator.clipboard.writeText(t).then(() => {
     const btn = document.getElementById('copyBtn');
     btn.classList.add('copied');
-    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 7.5l3 3 6-7"/></svg> Copied';
-    setTimeout(() => {
-      btn.classList.remove('copied');
-      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5"/><path d="M9.5 4.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v5A1.5 1.5 0 0 0 3 9.5h1.5"/></svg> Copy';
-    }, 2000);
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4.5" y="4.5" width="7" height="7" rx="1.5"/><path d="M9.5 4.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v5A1.5 1.5 0 0 0 3 9.5h1.5"/></svg> Copy Results'; }, 2000);
   });
 }
 
 function resetAll() {
   state.stocks = Array.from({ length: state.numPositions }, () => ({ ticker: '', price: '', stopLoss: '', target: '', weight: '' }));
   renderStocks();
-  calculate();
-}
-
-let calcTimer;
-function scheduleCalc() {
-  clearTimeout(calcTimer);
-  calcTimer = setTimeout(calculate, 150);
+  document.getElementById('resultsSection').innerHTML = '';
 }
 
 function setup() {
-  applyTheme(getTheme());
-
   document.getElementById('capital').value = state.capital;
   document.getElementById('numStocks').value = state.numPositions;
 
-  document.querySelectorAll('.mode-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.mode === state.mode);
-  });
-
   initStocks();
   renderStocks();
-  calculate();
+  updateRiskHint();
 
   document.getElementById('capital').addEventListener('input', function() {
     state.capital = parseFloat(this.value) || 0;
     savePrefs();
-    scheduleCalc();
+    updateRiskHint();
   });
 
   document.getElementById('numStocks').addEventListener('input', function() {
-    const n = Math.max(1, Math.min(15, parseInt(this.value) || 1));
-    state.numPositions = n;
+    state.numPositions = Math.max(1, Math.min(15, parseInt(this.value) || 1));
     initStocks();
     savePrefs();
     renderStocks();
-    scheduleCalc();
   });
 
-  document.querySelectorAll('.mode-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-      state.mode = this.dataset.mode;
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === this));
-      savePrefs();
-      renderStocks();
-      scheduleCalc();
-    });
+  document.getElementById('riskValue').addEventListener('input', function() {
+    state.riskValue = this.value;
+    updateRiskHint();
   });
 
-  document.getElementById('riskToggle').addEventListener('change', function() {
-    state.showRisk = this.checked;
+  document.getElementById('modeToggle').addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    state.mode = btn.dataset.mode;
+    this.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    savePrefs();
     renderStocks();
-    scheduleCalc();
   });
 
-  document.getElementById('themeBtn').addEventListener('click', function() {
-    const current = document.documentElement.getAttribute('data-theme') || getTheme();
-    applyTheme(current === 'dark' ? 'light' : 'dark');
+  document.getElementById('riskTypeToggle').addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    state.riskType = btn.dataset.rtype;
+    this.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+    updateRiskHint();
   });
 
   document.getElementById('stocksList').addEventListener('input', function(e) {
     const inp = e.target;
     const i = parseInt(inp.dataset.i);
     const f = inp.dataset.f;
-    if (i >= 0 && f) {
-      state.stocks[i][f] = f === 'ticker' ? inp.value : inp.value;
-      scheduleCalc();
-    }
+    if (i >= 0 && f) state.stocks[i][f] = inp.value;
   });
+
+  document.getElementById('calcBtn').addEventListener('click', calculate);
 }
 
 setup();
